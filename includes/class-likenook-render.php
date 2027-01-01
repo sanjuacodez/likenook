@@ -35,6 +35,8 @@ class Likenook_Render {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'maybe_enqueue' ) );
 		add_filter( 'the_content', array( __CLASS__, 'filter_content' ), 20 );
 		add_filter( 'comment_text', array( __CLASS__, 'filter_comment' ), 20, 2 );
+		add_action( 'wp_footer', array( __CLASS__, 'floating_bar' ) );
+		add_filter( 'body_class', array( __CLASS__, 'floating_body_class' ) );
 		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'product_summary' ), 35 );
 	}
 
@@ -224,6 +226,106 @@ class Likenook_Render {
 			$content .= $buttons;
 		}
 		return $content;
+	}
+
+	/**
+	 * The post the floating bar belongs to, or null when the bar should not show.
+	 *
+	 * It reads the main query directly, so a theme or plugin that leaves another query in
+	 * $wp_query cannot make it disappear. Only published, single posts of an enabled type
+	 * qualify: drafts and private previews cannot take votes.
+	 *
+	 * @return WP_Post|null
+	 */
+	public static function floating_post() {
+		static $cache = array();
+		if ( ! in_array( Likenook_Settings::get( 'floating' ), array( 'left', 'right' ), true ) || is_admin() || is_feed() || wp_is_json_request() ) {
+			return null;
+		}
+		$query = isset( $GLOBALS['wp_the_query'] ) ? $GLOBALS['wp_the_query'] : null;
+		if ( ! $query instanceof WP_Query || ! $query->is_singular() ) {
+			return null;
+		}
+		$post = $query->get_queried_object();
+		if ( ! $post instanceof WP_Post ) {
+			return null;
+		}
+		if ( array_key_exists( $post->ID, $cache ) ) {
+			return $cache[ $post->ID ];
+		}
+
+		$show = 'publish' === $post->post_status
+			&& Likenook_Settings::type_enabled( $post->post_type )
+			&& ! get_post_meta( $post->ID, Likenook_Votes::META_HIDE, true )
+			&& ! post_password_required( $post );
+
+		/**
+		 * Filters whether the floating bar shows for a post.
+		 *
+		 * @param bool    $show Whether to show it.
+		 * @param WP_Post $post The post being viewed.
+		 */
+		$show = (bool) apply_filters( 'likenook_show_floating_bar', $show, $post );
+
+		$cache[ $post->ID ] = $show ? $post : null;
+		return $cache[ $post->ID ];
+	}
+
+	/**
+	 * Marks pages that have the floating bar, so phones can leave room for it at the bottom.
+	 *
+	 * @param string[] $classes Body classes.
+	 * @return string[]
+	 */
+	public static function floating_body_class( $classes ) {
+		if ( self::floating_post() ) {
+			$classes[] = 'likenook-has-floating';
+		}
+		return $classes;
+	}
+
+	/**
+	 * The floating bar: the same buttons in a bar that stays in view while people read.
+	 *
+	 * It sits at the side on large screens and along the bottom on smaller ones, and stays
+	 * in step with any buttons placed in the content.
+	 */
+	public static function floating_bar() {
+		$post = self::floating_post();
+		if ( ! $post ) {
+			return;
+		}
+
+		$settings = Likenook_Settings::all();
+		$classes  = 'likenook-floating likenook-floating--' . $settings['floating'];
+		if ( 'dislike_first' === $settings['order'] ) {
+			$classes .= ' likenook-floating--reverse'; // The stacked layout ignores the order setting, so the bar applies it in CSS.
+		}
+		if ( 'like' === $settings['buttons'] ) {
+			$label = __( 'Like this page', 'likenook' );
+		} elseif ( 'dislike' === $settings['buttons'] ) {
+			$label = __( 'Dislike this page', 'likenook' );
+		} else {
+			$label = __( 'Like or dislike this page', 'likenook' );
+		}
+
+		$buttons = self::render(
+			'post',
+			$post->ID,
+			array(
+				'layout'    => 'stack',
+				'align'     => 'center',
+				'question'  => '',
+				'ratio_bar' => false,
+			)
+		);
+
+		printf(
+			'<div class="%1$s" role="complementary" aria-label="%2$s">%3$s</div>',
+			esc_attr( $classes ),
+			esc_attr( $label ),
+			$buttons // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped while building.
+		);
 	}
 
 	/**

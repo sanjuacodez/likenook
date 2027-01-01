@@ -437,3 +437,94 @@
 .likenook-most-liked__count .likenook-icon {
 	--likenook-icon: 1.1em;
 }
+
+/* ---- Floating bar: a side rail on large screens, a bottom bar on smaller ones ----
+ * The bar has its own surface and text colour, chosen as a pair (system colours follow the
+ * page's light or dark scheme), so it stays readable on any theme, whatever colours the
+ * inline buttons use. Themes can move it in front of or behind other layers with
+ * --likenook-floating-z. */
+.likenook-floating {
+	position: fixed;
+	z-index: var(--likenook-floating-z, 9000);
+	top: 50%;
+	transform: translateY(-50%);
+}
+.likenook-floating--left { left: max(12px, env(safe-area-inset-left, 0px)); }
+.likenook-floating--right { right: max(12px, env(safe-area-inset-right, 0px)); }
+.likenook-floating .likenook.likenook {
+	--likenook-fg: currentColor; /* the buttons follow the bar's own text colour, not the colour chosen for inline buttons */
+	margin: 0;
+	padding: 0.5em;
+	background: Canvas;
+	color: CanvasText;
+	border: 1px solid rgba(128, 128, 128, 0.4);
+	border-radius: 999px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+.likenook-floating--reverse .likenook--layout-stack .likenook-buttons { flex-direction: column-reverse; }
+
+/* Messages ("Thanks!", "Please log in") pop out beside the bar instead of stretching it. */
+.likenook-floating .likenook-msg {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: max-content;
+	max-width: min(16rem, 60vw);
+	margin: 0;
+	padding: 0.5em 0.75em;
+	background: Canvas;
+	color: CanvasText;
+	border: 1px solid rgba(128, 128, 128, 0.4);
+	border-radius: 0.5rem;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+	opacity: 1;
+	text-align: left;
+	line-height: 1.35;
+}
+.likenook-floating--left .likenook-msg { left: calc(100% + 8px); }
+.likenook-floating--right .likenook-msg { right: calc(100% + 8px); }
+
+/* Smaller screens: along the bottom, with room left at the end of the page. */
+@media (max-width: 960px) {
+	.likenook-floating,
+	.likenook-floating--left,
+	.likenook-floating--right {
+		top: auto;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		transform: none;
+		display: flex;
+		justify-content: center;
+		padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+		background: Canvas;
+		border-top: 1px solid rgba(128, 128, 128, 0.4);
+	}
+	.likenook-floating .likenook.likenook {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: transparent;
+	}
+	.likenook-floating .likenook--layout-stack .likenook-buttons {
+		flex-direction: row;
+		gap: var(--likenook-gap, 0.5em);
+	}
+	.likenook-floating--reverse .likenook--layout-stack .likenook-buttons { flex-direction: row-reverse; }
+	.likenook-floating .likenook-btn:not(#likenook-x) { min-height: 44px; }
+	.likenook-floating .likenook-msg,
+	.likenook-floating--left .likenook-msg,
+	.likenook-floating--right .likenook-msg {
+		top: auto;
+		bottom: calc(100% + 8px);
+		left: 50%;
+		right: auto;
+		transform: translateX(-50%);
+	}
+	.likenook-has-floating { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media print {
+	.likenook-floating { display: none; }
+	.likenook-has-floating { padding-bottom: 0; }
+}

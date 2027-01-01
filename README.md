@@ -101,6 +101,7 @@ light and dark themes.
 
 ## Features
 
+- **Floating like bar** (Settings → Placement): stays in view while people read, at the side on large screens and along the bottom on phones. Off by default.
 | | |
 |---|---|
 | **Look** | 9 icon sets (thumbs, hearts, up/down, smileys, yes/no, hot/not, emoji, text, your own images), 6 styles (soft, outline, pill, minimal, solid, glass), 3 sizes, alignment, side-by-side or stacked, colours, pop/bounce/burst animations |
@@ -139,6 +140,7 @@ light and dark themes.
 | `likenook_rate_limit` | filter | votes per minute per network, `0` to turn off |
 | `likenook_schema_statistics` | filter | change or remove the `interactionStatistic` entries |
 | `likenook_current_post_id` | filter | which post buttons without an ID belong to |
+| `likenook_show_floating_bar` | filter | `( $show, $post )` show or hide the floating bar for a post |
 
 ### WP-CLI
 

@@ -313,6 +313,16 @@ unset( $likenook_types['attachment'] );
 							),
 							__( '“Only where I place them” turns off automatic placement. Use the block, the shortcode or the template tag instead.', 'likenook' )
 						);
+						$likenook_segments(
+							'floating',
+							__( 'Floating bar', 'likenook' ),
+							array(
+								'off'   => __( 'Off', 'likenook' ),
+								'left'  => __( 'Left side', 'likenook' ),
+								'right' => __( 'Right side', 'likenook' ),
+							),
+							__( 'A like bar that stays in view while people read. It sits at the side on large screens and along the bottom on phones. It works together with the buttons in the content; choose “Only where I place them” above to show just the floating bar.', 'likenook' )
+						);
 						$likenook_toggle( 'archives', __( 'Also show on blog and archive pages that display full posts', 'likenook' ), __( 'Block themes can add the Likenook Buttons block to a Query Loop instead.', 'likenook' ) );
 						?>
 					</div>

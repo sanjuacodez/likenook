@@ -5,11 +5,11 @@ Tags: like button, dislike, voting, reactions, feedback
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.2
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Like and dislike buttons for posts, pages, products and comments. Thumbs up voting, Was this helpful? feedback, Most Liked Posts and analytics.
+Like and dislike buttons for posts, pages, products and comments, with a floating like bar. Thumbs up voting, helpful feedback and analytics.
 
 == Description ==
 
@@ -70,6 +70,7 @@ Everything is free, with no upsells.
 = Placement =
 
 * Automatically before or after content, or both, on the post types you choose.
+* **Floating like bar:** a bar that stays in view while people read, at the side on large screens and along the bottom on phones. Turn it on under Settings → Placement.
 * Small buttons under each comment.
 * WooCommerce products show buttons in the product summary.
 * **Likenook Buttons** block, widget, shortcode and Elementor widget, each with its own style options.
@@ -153,6 +154,26 @@ Used only when an admin chooses to. Visitors never trigger them.
 3. Go to **Likenook → Settings** to choose icons, style and where buttons appear.
 
 == Frequently Asked Questions ==
+
+= How do I add a floating like button to my WordPress posts? =
+
+Go to Likenook → Settings → Placement and set **Floating bar** to Left side or Right side, then save. A like and dislike bar now stays in view while visitors read each post. It works together with the buttons in the content, and it shows the same counts and follows the same voting rules.
+
+= Can I show only the floating bar and not the buttons in the content? =
+
+Yes. Set Position to "Only where I place them" and Floating bar to Left side or Right side. Only the floating bar is shown.
+
+= Does the floating bar work on phones? =
+
+Yes. On screens up to 960 pixels wide (phones and tablets) it becomes a bar along the bottom of the screen, with the buttons side by side, and the page leaves room at the end so the footer is never hidden. It is hidden when a page is printed.
+
+= Where does the floating bar appear, and how do I hide it on a page? =
+
+Only on published single posts of the post types you enabled. It never appears on the home page, archives, search results or draft previews. Ticking the hide box in the post editor hides it (and the other buttons) on that post, and password-protected posts do not show it. Developers can also use the `likenook_show_floating_bar` filter.
+
+= The like counts do not update when my permalinks are set to Plain =
+
+This is fixed in version 3.1.0. Sites that use Plain permalinks (`?p=123` addresses) now refresh the counts correctly, which matters most on pages served from a cache.
 
 = The buttons don't appear =
 
@@ -254,6 +275,11 @@ They are kept, unless you switch on "Delete all votes and settings when the plug
 
 == Changelog ==
 
+= 3.1.0 =
+* New: floating like bar (Settings → Placement → Floating bar). The buttons stay in view while people read: at the side on large screens, along the bottom on phones and tablets. It has its own readable colours on light and dark sites, shows messages as a small pop-out, follows your button order, and its counts are included in the structured data. It is off until you turn it on, shows on single posts of your enabled post types, respects the per-post hide box and password protection, and stays in step with buttons placed in the content. New "Try the floating bar" step on the welcome checklist.
+* Fix: the count refresh request was invalid on sites using Plain permalinks, so counts never updated on cached pages there.
+* Developers: new `likenook_show_floating_bar` filter.
+
 = 3.0.2 =
 * Tested with WordPress 7.2 and current PHP versions.
 * Fix: exporting votes to CSV no longer raises a deprecation notice on PHP 8.4 and newer.
@@ -282,6 +308,9 @@ They are kept, unless you switch on "Delete all votes and settings when the plug
 * New: personal data export and erase, privacy policy text.
 
 == Upgrade Notice ==
+
+= 3.1.0 =
+Adds an optional floating like bar (off until you turn it on under Settings → Placement) and fixes count refreshing on sites with Plain permalinks. Your buttons, votes and settings are unchanged.
 
 = 3.0.1 =
 Adds an optional author newsletter sign-up and an optional deactivation survey. No changes to your buttons, votes or settings.

@@ -101,6 +101,13 @@
 		var node = el.querySelector( '.likenook-msg' );
 		if ( node ) {
 			node.innerHTML = html;
+			// In the floating bar the message is a small pop-out: let it go again after a while.
+			if ( html && el.closest( '.likenook-floating' ) ) {
+				window.clearTimeout( node.likenookTimer );
+				node.likenookTimer = window.setTimeout( function () {
+					node.innerHTML = '';
+				}, 8000 );
+			}
 		}
 	}
 
@@ -143,6 +150,31 @@
 	 * Calls the REST API. When a cached page carries an expired nonce, gets a
 	 * fresh one for logged-in users, or retries as a visitor.
 	 */
+	/**
+	 * The full REST URL for a route such as "vote" or "state?items=post:1".
+	 *
+	 * Works for pretty permalinks (".../wp-json/likenook/v1/"), plain permalinks
+	 * ("...?rest_route=/likenook/v1/") and REST URLs that carry other query arguments.
+	 */
+	function restUrl( path ) {
+		var split = path.indexOf( '?' );
+		var route = split > -1 ? path.slice( 0, split ) : path;
+		var query = split > -1 ? path.slice( split + 1 ) : '';
+		var url = new URL( config.rest, window.location.href );
+
+		if ( url.searchParams.has( 'rest_route' ) ) {
+			url.searchParams.set( 'rest_route', url.searchParams.get( 'rest_route' ) + route );
+		} else {
+			url.pathname = url.pathname.replace( /\/?$/, '/' ) + route;
+		}
+		if ( query ) {
+			new URLSearchParams( query ).forEach( function ( value, key ) {
+				url.searchParams.append( key, value );
+			} );
+		}
+		return url.toString();
+	}
+
 	function api( path, options, retried ) {
 		options = options || {};
 		var headers = { Accept: 'application/json' };
@@ -153,7 +185,7 @@
 			headers[ 'X-WP-Nonce' ] = config.nonce;
 		}
 
-		return fetch( config.rest + path, {
+		return fetch( restUrl( path ), {
 			method: options.method || 'GET',
 			credentials: 'same-origin',
 			headers: headers,

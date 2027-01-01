@@ -32,6 +32,7 @@ class Likenook_Settings {
 			'post_types'        => array( 'post' ),
 			'comments'          => false,
 			'position'          => 'after',
+			'floating'          => 'off',
 			'archives'          => false,
 			// What.
 			'buttons'           => 'both',
@@ -79,6 +80,7 @@ class Likenook_Settings {
 	public static function choices() {
 		return array(
 			'position'       => array( 'after', 'before', 'both', 'manual' ),
+			'floating'       => array( 'off', 'left', 'right' ),
 			'buttons'        => array( 'both', 'like', 'dislike' ),
 			'order'          => array( 'like_first', 'dislike_first' ),
 			'icon_set'       => array_keys( Likenook_Icons::sets() ),

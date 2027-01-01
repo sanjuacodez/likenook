@@ -125,7 +125,9 @@ class Likenook_Schema {
 		}
 		$by_hand = has_block( 'likenook/buttons', $post ) || has_shortcode( $post->post_content, 'likenook' );
 		$auto    = Likenook_Settings::type_enabled( $post->post_type ) && 'manual' !== Likenook_Settings::get( 'position' ) && ! get_post_meta( $post->ID, Likenook_Votes::META_HIDE, true );
-		return $by_hand || $auto;
+		$bar      = Likenook_Render::floating_post();
+		$floating = $bar && (int) $bar->ID === (int) $post->ID; // The floating bar shows the counts too.
+		return $by_hand || $auto || $floating;
 	}
 
 	/**

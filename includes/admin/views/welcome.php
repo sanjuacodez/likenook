@@ -38,6 +38,8 @@ foreach ( Likenook_Importer::sources() as $likenook_slug => $likenook_source ) {
 	}
 }
 
+$likenook_floating_on = $likenook_types && in_array( $likenook_s['floating'], array( 'left', 'right' ), true );
+
 $likenook_steps = array(
 	array(
 		'done'  => $likenook_live || $likenook_manual,
@@ -57,6 +59,13 @@ $likenook_steps = array(
 		'text'  => __( 'Pick from 9 icon sets and 6 styles, or start from a preset such as “Was this helpful?”.', 'likenook' ),
 		'link'  => $likenook_can_edit ? admin_url( 'admin.php?page=likenook-settings' ) : '',
 		'label' => __( 'Customize', 'likenook' ),
+	),
+	array(
+		'done'  => $likenook_floating_on,
+		'title' => $likenook_floating_on ? __( 'The floating bar is on', 'likenook' ) : ( in_array( $likenook_s['floating'], array( 'left', 'right' ), true ) ? __( 'Choose a post type to show the floating bar', 'likenook' ) : __( 'Try the floating bar', 'likenook' ) ),
+		'text'  => __( 'A like bar that stays in view while people read: at the side on large screens, along the bottom on phones.', 'likenook' ),
+		'link'  => $likenook_can_edit ? admin_url( 'admin.php?page=likenook-settings#placement' ) : '',
+		'label' => in_array( $likenook_s['floating'], array( 'left', 'right' ), true ) ? __( 'Change', 'likenook' ) : __( 'Turn it on', 'likenook' ),
 	),
 );
 if ( $likenook_import ) {
