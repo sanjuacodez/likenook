@@ -3,15 +3,17 @@ Contributors: sanju-shankar
 Donate link: https://buymeacoffee.com/sanjayshankar
 Tags: like button, dislike, voting, reactions, feedback
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Like and dislike buttons for posts, pages, products and comments. Thumbs up voting, Was this helpful? feedback, Most Liked Posts and analytics.
 
 == Description ==
+
+Created by [Sanjay Shankar](https://sanjayshankar.me).
 
 Likenook adds like and dislike buttons (thumbs up and thumbs down) to posts, pages, WooCommerce products, custom post types and comments. Readers vote with one click, you see which content works on a built-in analytics dashboard, and a Most Liked Posts list sends visitors to your best content.
 
@@ -251,6 +253,10 @@ They are kept, unless you switch on "Delete all votes and settings when the plug
 5. Import votes from other like plugins.
 
 == Changelog ==
+
+= 3.0.2 =
+* Tested with WordPress 7.2 and current PHP versions.
+* Fix: exporting votes to CSV no longer raises a deprecation notice on PHP 8.4 and newer.
 
 = 3.0.1 =
 * New: optional newsletter sign-up from the plugin author on the Likenook dashboard and settings. Nothing is sent unless you click Subscribe, and closing the card hides it for 30 days.

@@ -419,11 +419,12 @@ class Likenook_Admin {
 		header( 'Content-Disposition: attachment; filename=likes-' . gmdate( 'Y-m-d' ) . '.csv' );
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-		fputcsv( $out, array( 'ID', 'Title', 'Type', 'Likes', 'Dislikes', 'Score', 'URL' ) );
+		// The explicit escape character keeps today's output and avoids the PHP 8.4 deprecation notice.
+		fputcsv( $out, array( 'ID', 'Title', 'Type', 'Likes', 'Dislikes', 'Score', 'URL' ), ',', '"', '\\' );
 		foreach ( $rows as $row ) {
 			// Prefix cells that spreadsheets would treat as formulas.
 			$title = preg_match( '/^[=+\-@]/', $row->post_title ) ? "'" . $row->post_title : $row->post_title;
-			fputcsv( $out, array( $row->ID, $title, $row->post_type, $row->likes, $row->dislikes, $row->likes - $row->dislikes, get_permalink( $row->ID ) ) );
+			fputcsv( $out, array( $row->ID, $title, $row->post_type, $row->likes, $row->dislikes, $row->likes - $row->dislikes, get_permalink( $row->ID ) ), ',', '"', '\\' );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		exit;
