@@ -13,9 +13,9 @@ Like and dislike buttons for posts, pages, products and comments. Thumbs up voti
 
 == Description ==
 
-Created by [Sanjay Shankar](https://sanjayshankar.me).
-
 Likenook adds like and dislike buttons (thumbs up and thumbs down) to posts, pages, WooCommerce products, custom post types and comments. Readers vote with one click, you see which content works on a built-in analytics dashboard, and a Most Liked Posts list sends visitors to your best content.
+
+Created by [Sanjay Shankar](https://sanjayshankar.me).
 
 Use it as a simple like button, an upvote and downvote score, heart reactions, or a "Was this helpful?" question on documentation. It works with the block editor, Elementor, widgets, any page builder that supports shortcodes, and page caching.
 
